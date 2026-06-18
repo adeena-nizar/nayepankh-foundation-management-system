@@ -1,6 +1,10 @@
 import os
 
 class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret')
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL')
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    
     SECRET_KEY = os.environ.get('SECRET_KEY', 'nayepankh_super_secret_session_key_2026')
     BASE_DIR = os.path.abspath(os.path.dirname(__file__))
     # Fix Render/Heroku postgres:// dialect prefix issue for SQLAlchemy 1.4+
