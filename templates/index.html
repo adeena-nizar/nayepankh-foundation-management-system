@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}NayePankh Foundation - Transforming Lives and Educating Children{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-dark text-white text-center py-5 position-relative" style="background-image: url('https://picsum.photos/seed/ngohero/1600/600'); background-size: cover; background-position: center; min-height: 480px;">
+    <!-- Dark overlay -->
+    <div class="position-absolute top-0 start-0 end-0 bottom-0 bg-black opacity-75"></div>
+    
+    <div class="container position-relative py-5 d-flex flex-column align-items-center justify-content-center h-100">
+        <h1 class="display-3 fw-extrabold text-warning mb-3 text-uppercase tracking-tight" style="font-weight: 900; letter-spacing: -1px;">Giving Wings of Hope</h1>
+        <p class="lead text-white-50 max-width-xl mx-auto fs-4 mb-4" style="max-width: 800px;">
+            NayePankh Foundation is a primary NGO committed to bridging standard educational and medical sanitation voids for the underprivileged local communities of Kanpur, Uttar Pradesh.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center mt-2">
+            <a href="{{ url_for('donate') }}" class="btn btn-warning btn-lg fw-extrabold text-dark shadow-lg px-4 py-2.5">Donate Now <i class="bi bi-heart-fill ms-1"></i></a>
+            <a href="{{ url_for('volunteer_registration') }}" class="btn btn-outline-light btn-lg fw-bold px-4 py-2.5">Become a Volunteer <i class="bi bi-person-fill-add ms-1"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- Impact Numbers Counters -->
+<section class="py-5 bg-white shadow-sm border-bottom border-top">
+    <div class="container">
+        <div class="row text-center g-4">
+            <div class="col-6 col-lg-3">
+                <div class="p-3">
+                    <h2 class="display-5 fw-bold text-warning mb-1">150+</h2>
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 11px; tracking: 1px;">Educated Children</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="p-3">
+                    <h2 class="display-5 fw-bold text-warning mb-1">{{ stat_vol }}</h2>
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 11px; tracking: 1px;">Registered Volunteers</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="p-3">
+                    <h2 class="display-5 fw-bold text-warning mb-1">{{ stat_events }}</h2>
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 11px; tracking: 1px;">Succesful Campaigns</span>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="p-3">
+                    <h2 class="display-5 fw-bold text-warning mb-1">₹{{ "{:,.0f}".format(stat_donations) }}</h2>
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 11px; tracking: 1px;">Funds Raised (INR)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Primary Programs Overview -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-black text-dark text-uppercase tracking-tight">Our Core Mission Programs</h2>
+            <div class="mx-auto bg-warning my-2" style="width: 80px; height: 3px;"></div>
+            <p class="text-muted" style="max-width: 600px; margin: 0 auto;">We implement continuous targeted community relief drives addressing deep sanitation issues and building solid educational pillars.</p>
+        </div>
+        
+        <div class="row g-4 justify-content-center">
+            <!-- Program 1 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <img src="https://picsum.photos/seed/shikshaprog/400/250" class="card-img-top" alt="Shiksha">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-2 fs-5"><i class="bi bi-mortarboard-fill"></i></div>
+                        <h4 class="card-title fw-bold">Project Shiksha</h4>
+                        <p class="card-text text-muted small leading-relaxed">
+                            Offering free basic shelter education, elementary mathematics tutoring, and free school kits to street children in Kanpur suburbs to facilitate admission inside government primary institutions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Program 2 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <img src="https://picsum.photos/seed/nariprog/400/250" class="card-img-top" alt="Nari Shakti">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-2 fs-5"><i class="bi bi-heart-pulse-fill"></i></div>
+                        <h4 class="card-title fw-bold">Project Nari Shakti</h4>
+                        <p class="card-text text-muted small leading-relaxed">
+                            Conducting specialized menstrual safety workshops and distributing certified sanitary kits directly inside slummy neighborhoods. Our mission is to end period poverty and foster safety.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program 3 -->
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                    <img src="https://picsum.photos/seed/aanchalprog/400/250" class="card-img-top" alt="Warmth">
+                    <div class="card-body p-4">
+                        <div class="text-warning mb-2 fs-5"><i class="bi bi-hand-thumbs-up-fill"></i></div>
+                        <h4 class="card-title fw-bold">Project Aanchal</h4>
+                        <p class="card-text text-muted small leading-relaxed">
+                            Mobilizing outdoor clothes drives and hot meal operations to support roadside dwellers, single mothers, and physically disabled individuals survival through harsh seasonal fluctuations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ongoing and Upcoming Campaigns -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-black text-dark text-uppercase tracking-tight mb-0">Upcoming Campaigns</h2>
+                <div class="bg-warning my-2" style="width: 80px; height: 3px;"></div>
+            </div>
+            <a href="{{ url_for('events') }}" class="btn btn-sm btn-outline-warning text-dark border-warning fw-bold mb-2">Explore All Events <i class="bi bi-arrow-right-short ms-1"></i></a>
+        </div>
+
+        <div class="row g-4">
+            {% if events %}
+                {% for event in events %}
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow-sm h-100 overflow-hidden">
+                        <div class="row g-0 h-100">
+                            <div class="col-sm-5 position-relative" style="min-height: 200px;">
+                                <img src="{{ event.banner_image or 'https://picsum.photos/seed/event' + event.id|string + '/400/300' }}" class="img-fluid rounded-start h-100 object-fit-cover position-absolute w-100" alt="{{ event.title }}">
+                            </div>
+                            <div class="col-sm-7">
+                                <div class="card-body p-4 d-flex flex-column h-100">
+                                    <span class="badge bg-warning-subtle text-warning-emphasis align-self-start mb-2 rounded-pill small px-2.5 py-1">
+                                        <i class="bi bi-calendar-event me-1"></i> {{ event.date }}
+                                    </span>
+                                    <h5 class="fw-bold mb-2"><a href="{{ url_for('event_details', event_id=event.id) }}" class="text-dark text-decoration-none hover-warning">{{ event.title }}</a></h5>
+                                    <p class="card-text text-muted text-truncate-3 small leading-relaxed mb-3 flex-grow-1" style="-webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; white-space: normal;">
+                                        {{ event.description }}
+                                    </p>
+                                    <div class="d-flex align-items-center justify-content-between pt border-top bg-light/30 text-muted small mt-2">
+                                        <span><i class="bi bi-people-fill me-1"></i> {{ event.registered_count }}/{{ event.capacity }} spots</span>
+                                        <a href="{{ url_for('event_details', event_id=event.id) }}" class="btn btn-sm btn-dark text-white fw-bold py-1 px-2.5">details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 py-4 text-center">
+                    <span class="text-muted">No active public campaigns listed currently. Contact our office.</span>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Latest Diaries Blog -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-black text-dark text-uppercase tracking-tight mb-0">From Our Diaries</h2>
+            <div class="mx-auto bg-warning my-2" style="width: 80px; height: 3px;"></div>
+            <p class="text-muted">Personal reflection and insights written by administrators and coordinators on-site.</p>
+        </div>
+
+        <div class="row g-4">
+            {% if blogs %}
+                {% for post in blogs %}
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm overflow-hidden">
+                        <img src="{{ post.banner_image or 'https://picsum.photos/seed/blog' + post.id|string + '/400/250' }}" class="card-img-top" alt="{{ post.title }}" style="height: 200px; object-fit: cover;">
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex gap-2 mb-2">
+                                {% for tag in post.tags_list %}
+                                <span class="badge bg-light text-dark">{{ tag }}</span>
+                                {% endfor %}
+                            </div>
+                            <h5 class="fw-bold mb-2"><a href="{{ url_for('blog_details', post_id=post.id) }}" class="text-dark text-decoration-none hover-warning">{{ post.title }}</a></h5>
+                            <p class="text-muted text-truncate-3 small leading-relaxed flex-grow-1" style="-webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; white-space: normal;">
+                                {{ post.excerpt }}
+                            </p>
+                            <hr class="my-3 text-muted">
+                            <div class="d-flex align-items-center justify-content-between text-muted small">
+                                <span><i class="bi bi-person text-warning"></i> {{ post.author }}</span>
+                                <span><i class="bi bi-clock me-1"></i> {{ post.read_time }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-4 text-muted">
+                    <span>No blog posts published yet. Stay tuned!</span>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Events - Admin Panel{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-white border-bottom shadow-sm">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="text-uppercase text-warning fw-bold small" style="font-size: 11px;">Admin Console</span>
+            <h1 class="fw-black text-dark mb-0">Campaign Events (CRUD)</h1>
+        </div>
+        <div class="d-inline-flex gap-2">
+            <button type="button" class="btn btn-sm btn-warning text-dark fw-bold shadow-sm" data-bs-toggle="modal" data-bs-target="#createEventModal"><i class="bi bi-calendar-plus-fill me-1"></i> Post New Campaign</button>
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-sm btn-dark text-white"><i class="bi bi-arrow-left-short text-warning fs-5 align-middle"></i> Dashboard</a>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light flex-grow-1">
+    <div class="container">
+        
+        <!-- Events Table Grid -->
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0 text-muted small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Campaign Details</th>
+                                <th>Schedule Time</th>
+                                <th>Venue Location</th>
+                                <th class="text-center">Registered Capacity</th>
+                                <th class="text-end px-4">Workspace Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if events %}
+                                {% for ev in events %}
+                                <tr>
+                                    <td class="px-3 py-3">
+                                        <div class="d-flex align-items-center gap-3">
+                                            <img src="{{ ev.banner_image or 'https://picsum.photos/seed/event/150/100' }}" class="rounded object-fit-cover shadow-sm bg-white" alt="{{ ev.title }}" style="width: 80px; height: 50px;">
+                                            <div>
+                                                <h6 class="fw-bold text-dark mb-1">{{ ev.title }}</h6>
+                                                <p class="text-truncate text-muted small mb-0" style="max-width: 250px;">{{ ev.description }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="fw-bold text-dark"><i class="bi bi-calendar-event text-warning me-1"></i> {{ ev.date }}</span>
+                                        <span class="text-muted d-block" style="font-size: 11px;"><i class="bi bi-clock-fill text-warning me-1"></i> {{ ev.time }}</span>
+                                    </td>
+                                    <td>
+                                        <span class="d-block text-dark fw-bold">{{ ev.location }}</span>
+                                        <span class="text-muted d-block" style="font-size: 10px;">Created on standard timestamps</span>
+                                    </td>
+                                    <td class="text-center">
+                                        <h6 class="fw-bold text-dark mb-0">{{ ev.registered_count }} / {{ ev.capacity }}</h6>
+                                        <span class="text-muted small" style="font-size: 10px;">Registered</span>
+                                    </td>
+                                    <td class="text-end px-4">
+                                        <div class="d-inline-flex gap-1">
+                                            <!-- Edit Event Action trigger modal -->
+                                            <button type="button" class="btn btn-sm btn-dark text-white py-1 px-2.5" data-bs-toggle="modal" data-bs-target="#editEventModal{{ ev.id }}" title="Edit campaign"><i class="bi bi-pencil-square"></i></button>
+
+                                            <!-- Delete Event Form -->
+                                            <form action="{{ url_for('delete_event', event_id=ev.id) }}" method="POST" class="d-inline" onsubmit="return confirm('Do you strictly want to delete this camp from live registry? All dependent attendee logs are garbage collected.');">
+                                                <button type="submit" class="btn btn-sm btn-danger py-1 px-2.5" title="Delete campaign"><i class="bi bi-trash-fill"></i></button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <!-- EDIT EVENT MODAL -->
+                                <div class="modal fade" id="editEventModal{{ ev.id }}" tabindex="-1" aria-labelledby="editEventModalLabel{{ ev.id }}" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content text-start">
+                                            <div class="modal-header bg-dark text-white">
+                                                <h5 class="modal-title fw-bold" id="editEventModalLabel{{ ev.id }}">Edit Campaign Metadata</h5>
+                                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                            </div>
+                                            <form action="{{ url_for('edit_event', event_id=ev.id) }}" method="POST">
+                                                <div class="modal-body">
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold">Title Name</label>
+                                                        <input type="text" name="title" class="form-control" value="{{ ev.title }}" required>
+                                                    </div>
+                                                    <div class="row g-3 mb-3">
+                                                        <div class="col-sm-6">
+                                                            <label class="form-label small fw-bold">Date of drive</label>
+                                                            <input type="date" name="date" class="form-control" value="{{ ev.date }}" required>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <label class="form-label small fw-bold">Starting Time</label>
+                                                            <input type="text" name="time" class="form-control" value="{{ ev.time }}" placeholder="E.g. 10:00 AM" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row g-3 mb-3">
+                                                        <div class="col-sm-6">
+                                                            <label class="form-label small fw-bold">Venue Location Details</label>
+                                                            <input type="text" name="location" class="form-control" value="{{ ev.location }}" required>
+                                                        </div>
+                                                        <div class="col-sm-6">
+                                                            <label class="form-label small fw-bold">Maximum Seating capacity</label>
+                                                            <input type="number" name="capacity" class="form-control" value="{{ ev.capacity }}" required>
+                                                        </div>
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold">Banner Image (URL)</label>
+                                                        <input type="text" name="banner_image" class="form-control" value="{{ ev.banner_image }}">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label class="form-label small fw-bold">Comprehensive Description</label>
+                                                        <textarea name="description" class="form-control" rows="5" required>{{ ev.description }}</textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer bg-light">
+                                                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                    <button type="submit" class="btn btn-sm btn-warning text-dark fw-bold">Save Changes</button>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5 text-muted">No campaigns listed. Click "Post New Campaign".</td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CREATE EVENT MODAL -->
+<div class="modal fade" id="createEventModal" tabindex="-1" aria-labelledby="createEventModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-dark text-white">
+                <h5 class="modal-title fw-bold" id="createEventModalLabel">Post New Campaign Drive</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="{{ url_for('admin_events') }}" method="POST">
+                <div class="modal-body text-start">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark">Title Name <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control rounded-3" placeholder="E.g. Aanchal: Warm Clothes & Food Relief Drive" required>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-dark">Date of drive <span class="text-danger">*</span></label>
+                            <input type="date" name="date" class="form-control rounded-3" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-dark">Starting Time <span class="text-danger">*</span></label>
+                            <input type="text" name="time" class="form-control rounded-3" placeholder="E.g. 10:00 AM, 04:00 PM" required>
+                        </div>
+                    </div>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-8">
+                            <label class="form-label small fw-bold text-dark">Venue Location Details <span class="text-danger">*</span></label>
+                            <input type="text" name="location" class="form-control rounded-3" placeholder="E.g. Railway Colony Outer Hub, Kanpur" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <label class="form-label small fw-bold text-dark">Seating capacity <span class="text-danger">*</span></label>
+                            <input type="number" name="capacity" class="form-control rounded-3" value="30" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark">Banner Image (URL)</label>
+                        <input type="url" name="banner_image" class="form-control rounded-3" placeholder="E.g. https://picsum.photos/seed/fooddrive/800/450">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark">Comprehensive Description <span class="text-danger">*</span></label>
+                        <textarea name="description" class="form-control rounded-3" rows="5" placeholder="Join us in distributing study materials and primary supplies..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-sm btn-warning text-dark fw-bold">Post Live Campaign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

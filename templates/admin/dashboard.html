@@ -1,0 +1,192 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-4 bg-white border-bottom shadow-sm">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="text-uppercase text-warning fw-bold small" style="font-size: 11px; tracking: 1.5px;">Control Panel</span>
+                <h1 class="fw-black text-dark mb-0">NGO Workspace Dashboard</h1>
+            </div>
+            
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('admin_volunteers') }}" class="btn btn-sm btn-outline-dark fw-bold"><i class="bi bi-people me-1"></i> Manage Volunteers</a>
+                <a href="{{ url_for('admin_events') }}" class="btn btn-sm btn-outline-dark fw-bold"><i class="bi bi-calendar-event me-1"></i> Campaigns</a>
+                <a href="{{ url_for('admin_donations') }}" class="btn btn-sm btn-warning text-dark fw-extrabold"><i class="bi bi-cash-stack me-1"></i> Donations Report</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Counters Grid -->
+<section class="py-4 bg-light">
+    <div class="container container-dashboard">
+        <div class="row g-3">
+            <!-- Stat 1 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card border-0 shadow-sm p-3 h-100 bg-white">
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Total Registered Users</span>
+                    <h2 class="fw-bold text-dark mt-1 mb-0">{{ total_users }}</h2>
+                    <span class="text-success small" style="font-size: 11px;"><i class="bi bi-person-fill"></i> Database level logs</span>
+                </div>
+            </div>
+            <!-- Stat 2 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card border-0 shadow-sm p-3 h-100 bg-white">
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Total Volunteer Profiles</span>
+                    <h2 class="fw-bold text-dark mt-1 mb-0">{{ total_vols }}</h2>
+                    <span class="text-warning small" style="font-size: 11px;"><i class="bi bi-check-circle-fill"></i> {{ approved_vols }} Approved Profiles</span>
+                </div>
+            </div>
+            <!-- Stat 3 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card border-0 shadow-sm p-3 h-100 bg-white">
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Campaign Events / Regs</span>
+                    <h2 class="fw-bold text-dark mt-1 mb-0">{{ total_events }} / {{ total_regs }}</h2>
+                    <span class="text-info small" style="font-size: 11px;"><i class="bi bi-award-fill"></i> Driven community drives</span>
+                </div>
+            </div>
+            <!-- Stat 4 -->
+            <div class="col-md-3 col-sm-6">
+                <div class="card border-0 shadow-sm p-3 h-100 bg-white">
+                    <span class="text-muted text-uppercase fw-bold" style="font-size: 10px;">Total Donations Collected</span>
+                    <h2 class="fw-bold text-warning mt-1 mb-0">₹{{ "{:,.2f}".format(total_donations) }}</h2>
+                    <span class="text-muted small" style="font-size: 11px;"><i class="bi bi-coin"></i> Online simulated logs</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Live reporting and Activity feeds -->
+        <div class="row g-4 mt-3">
+            <!-- Left Side Recent Signups -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-person-hearts text-warning me-2"></i> Recent Volunteer Profiles</h5>
+                        <a href="{{ url_for('admin_volunteers') }}" class="btn btn-sm btn-link text-warning text-decoration-none">Review all</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 text-muted small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>City</th>
+                                        <th>Status</th>
+                                        <th>Date Submitted</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if recent_vols %}
+                                        {% for v in recent_vols %}
+                                        <tr>
+                                            <td class="fw-bold text-dark">{{ v.full_name }}</td>
+                                            <td>{{ v.city }}</td>
+                                            <td>
+                                                <span class="badge bg-{% if v.status == 'approved' %}success{% elif v.status == 'rejected' %}danger{% else %}warning text-dark{% endif %} text-uppercase px-2" style="font-size: 9px;">{{ v.status }}</span>
+                                            </td>
+                                            <td>{{ v.created_at.strftime('%Y-%m-%d') }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="4" class="text-center py-3">No profiles logs found.</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Recent Donations log -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-cash-stack text-success me-2"></i> Recent Contributions</h5>
+                        <a href="{{ url_for('admin_donations') }}" class="btn btn-sm btn-link text-warning text-decoration-none">All ledger</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 text-muted small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Donor Name</th>
+                                        <th>Amount</th>
+                                        <th>Message</th>
+                                        <th>Date Logged</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if recent_donations %}
+                                        {% for d in recent_donations %}
+                                        <tr>
+                                            <td class="fw-bold text-dark">{{ d.donor_name }}</td>
+                                            <td class="fw-bold text-warning">₹{{ "{:,.2f}".format(d.amount) }}</td>
+                                            <td class="text-truncate" style="max-width: 150px;">{{ d.message or '-' }}</td>
+                                            <td>{{ d.created_at.strftime('%Y-%m-%d') }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="4" class="text-center py-3">No donation histories registered.</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Messages block -->
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="fw-bold text-dark mb-0"><i class="bi bi-envelope-open-fill text-info me-2"></i> Recent Contact Inquiries</h5>
+                        <a href="{{ url_for('admin_messages') }}" class="btn btn-sm btn-link text-warning text-decoration-none">All inbox ({{ total_msgs }})</a>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0 text-muted small">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Sender Name</th>
+                                        <th>Subject</th>
+                                        <th>Message excerpt</th>
+                                        <th>Status</th>
+                                        <th>Date Received</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% if recent_msgs %}
+                                        {% for m in recent_msgs %}
+                                        <tr>
+                                            <td class="fw-bold text-dark">{{ m.name }}</td>
+                                            <td class="fw-bold">{{ m.subject }}</td>
+                                            <td class="text-truncate" style="max-width: 250px;">{{ m.message }}</td>
+                                            <td>
+                                                <span class="badge bg-{% if m.status == 'replied' %}success{% else %}danger{% endif %} text-uppercase px-2" style="font-size: 9px;">{{ m.status }}</span>
+                                            </td>
+                                            <td>{{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    {% else %}
+                                        <tr>
+                                            <td colspan="5" class="text-center py-3">No inquiry letters in database.</td>
+                                        </tr>
+                                    {% endif %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

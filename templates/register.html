@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light flex-grow-1 d-flex align-items-center">
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <div class="card border-0 shadow rounded-4 p-4 p-md-5 bg-white">
+                    <div class="text-center mb-4">
+                        <span class="fs-1 text-warning mb-1 d-inline-block"><i class="bi bi-wallet2"></i></span>
+                        <h3 class="fw-black text-dark text-uppercase tracking-tight m-0">Sign Up</h3>
+                        <p class="text-muted small">Create an account to join campaigns and diaries registries.</p>
+                    </div>
+
+                    <form action="{{ url_for('register') }}" method="POST">
+                        <div class="mb-3">
+                            <label for="full_name" class="form-label small fw-bold text-dark">Full Name <span class="text-danger">*</span></label>
+                            <input type="text" id="full_name" name="full_name" class="form-control rounded-3 py-2" placeholder="E.g. Ananya Sharma" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label small fw-bold text-dark">Email Address <span class="text-danger">*</span></label>
+                            <input type="email" id="email" name="email" class="form-control rounded-3 py-2" placeholder="E.g. volunteer@nayepankh.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label small fw-bold text-dark">Secure Password <span class="text-danger">*</span></label>
+                            <input type="password" id="password" name="password" class="form-control rounded-3 py-2" placeholder="Choose a safe password" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="role" class="form-label small fw-bold text-dark">Default Role</label>
+                            <select id="role" name="role" class="form-select rounded-3 py-2">
+                                <option value="volunteer">Volunteer participant</option>
+                                <option value="admin">Admin staff</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 py-2.5 rounded-3 fw-extrabold text-white text-dark shadow-sm">Complete Register <i class="bi bi-person-check-fill ms-1"></i></button>
+                    </form>
+
+                    <div class="mt-4 pt-3 border-top text-center">
+                        <span class="text-muted small">Already registered? <a href="{{ url_for('login') }}" class="text-warning fw-bold text-decoration-none">Login</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

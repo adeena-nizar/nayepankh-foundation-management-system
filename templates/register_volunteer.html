@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Register as Volunteer - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <span class="fs-1 text-warning mb-2 d-inline-block"><i class="bi bi-person-fill-add"></i></span>
+                        <h2 class="fw-black text-dark text-uppercase tracking-tight">Join NayePankh Volunteers</h2>
+                        <div class="mx-auto bg-warning my-2" style="width: 50px; height: 3px;"></div>
+                        <p class="text-muted small">Fill out the official registration form to submit your interest. Admin reviews and approves profile logs.</p>
+                    </div>
+
+                    <form action="{{ url_for('volunteer_registration') }}" method="POST">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="full_name" class="form-label small fw-bold text-dark">Full Name <span class="text-danger">*</span></label>
+                                <input type="text" id="full_name" name="full_name" class="form-control rounded-3" placeholder="E.g. Ananya Sharma" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label small fw-bold text-dark">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" id="email" name="email" class="form-control rounded-3" placeholder="E.g. volunteer@nayepankh.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label small fw-bold text-dark">Phone Number (with country code) <span class="text-danger">*</span></label>
+                                <input type="text" id="phone" name="phone" class="form-control rounded-3" placeholder="E.g. +91 8318500748" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="city" class="form-label small fw-bold text-dark">City of Residence <span class="text-danger">*</span></label>
+                                <input type="text" id="city" name="city" class="form-control rounded-3" placeholder="E.g. Kanpur" required>
+                            </div>
+                            <div class="col-md-12">
+                                <label for="availability" class="form-label small fw-bold text-dark">Availability Profile</label>
+                                <select id="availability" name="availability" class="form-select rounded-3">
+                                    <option value="weekends">Saturdays and Sundays only (Weekends)</option>
+                                    <option value="weekdays">Mondays to Fridays only (Weekdays)</option>
+                                    <option value="flexible">Completely Flexible (On-call campaigns)</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="skills" class="form-label small fw-bold text-dark">Skills & Fields of Expertise</label>
+                                <input type="text" id="skills" name="skills" class="form-control rounded-3" placeholder="E.g. Classroom teaching, Social media, Event Management, Photography">
+                                <div class="form-text text-muted small" style="font-size: 11px;">Separate multiple skills with commas.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="motivation" class="form-label small fw-bold text-dark">Why do you want to join NayePankh Foundation?</label>
+                                <textarea id="motivation" name="motivation" rows="4" class="form-control rounded-3" placeholder="Tell us briefly how you hope to contribute..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-2 border-top">
+                            <button type="submit" class="btn btn-warning w-100 fw-extrabold text-dark py-2.5 rounded-3 shadow">Submit Registration application <i class="bi bi-chevron-right ms-1"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

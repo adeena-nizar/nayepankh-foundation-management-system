@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Main body content -->
+            <div class="col-lg-8">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ url_for('blog') }}" class="text-warning text-decoration-none">Diaries Blog</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Read Diary</li>
+                    </ol>
+                </nav>
+
+                <img src="{{ post.banner_image or 'https://picsum.photos/seed/blog' + post.id|string + '/1200/600' }}" class="img-fluid rounded-4 shadow-sm w-100 mb-4" alt="{{ post.title }}" style="max-height: 400px; object-fit: cover;">
+                
+                <h1 class="display-5 fw-extrabold text-dark mb-3">{{ post.title }}</h1>
+                
+                <div class="d-flex flex-wrap align-items-center gap-3 pb-3 border-bottom mb-4 text-muted small">
+                    <span class="d-flex align-items-center gap-1"><i class="bi bi-person text-warning"></i> By <strong>{{ post.author }}</strong></span>
+                    <span>|</span>
+                    <span><i class="bi bi-calendar4-event me-1 text-warning"></i> Published on-diary</span>
+                    <span>|</span>
+                    <span><i class="bi bi-clock me-1 text-warning"></i> {{ post.read_time }}</span>
+                </div>
+
+                <div class="text-dark leading-relaxed font-sans mb-5 fs-5" style="white-space: pre-line; line-height: 1.8; text-align: justify;">
+                    {{ post.content }}
+                </div>
+
+                <!-- Author Bio Section -->
+                <div class="p-4 bg-light rounded-4 d-flex align-items-center gap-4 mt-5">
+                    <img src="https://picsum.photos/seed/founder/120x120" class="rounded-circle shadow-sm object-fit-cover d-none d-sm-block bg-white p-1" alt="{{ post.author }}" style="width: 80px; height: 80px;">
+                    <div>
+                        <h6 class="fw-bold mb-1 text-dark">Written by {{ post.author }}</h6>
+                        <p class="text-muted small mb-0">Primary executive officer managing shelter operations and community distribution schedules for public relief campaigns inside Uttar Pradesh.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar layout -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4 rounded-4 mb-4 position-sticky" style="top: 100px;">
+                    <h5 class="fw-bold text-dark mb-3">Other Diaries</h5>
+                    
+                    {% if recent_posts %}
+                        <div class="d-flex flex-column gap-3">
+                            {% for p in recent_posts %}
+                            <div class="d-flex align-items-center gap-2">
+                                <img src="{{ p.banner_image or 'https://picsum.photos/seed/blog' + p.id|string + '/150/150' }}" class="rounded-2 object-fit-cover" alt="{{ p.title }}" style="width: 60px; height: 60px;">
+                                <div style="flex: 1; min-width: 0;">
+                                    <h6 class="fw-bold mb-0 text-truncate font-sans"><a href="{{ url_for('blog_details', post_id=p.id) }}" class="text-dark text-decoration-none hover-warning small">{{ p.title }}</a></h6>
+                                    <span class="text-muted small d-block" style="font-size: 10.5px;">{{ p.read_time }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <span class="text-muted small">No other posts currently.</span>
+                    {% endif %}
+                    
+                    <hr class="text-muted my-4">
+                    
+                    <div class="bg-warning-subtle p-3 rounded-3 text-center">
+                        <h6 class="fw-bold text-warning-emphasis mb-2"><i class="bi bi-gift-fill me-1"></i> Help us build dreams</h6>
+                        <p class="text-muted small mb-3" style="font-size: 11px;">A small secure contribution of ₹500 buys complete standard educational bundles for street students.</p>
+                        <a href="{{ url_for('donate') }}" class="btn btn-sm btn-warning fw-bold text-dark w-100">Donate Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

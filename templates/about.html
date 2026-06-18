@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-dark text-white text-center" style="background-image: url('https://picsum.photos/seed/aboutbanner/1600/400'); background-size: cover; background-position: center; position: relative;">
+    <div class="position-absolute top-0 start-0 end-0 bottom-0 bg-black opacity-75"></div>
+    <div class="container position-relative py-4">
+        <h1 class="display-4 fw-extrabold text-warning text-uppercase">Our Story</h1>
+        <p class="lead text-white-50 mb-0">Learn about our foundational pillars, core leadership, and administrative structures.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <img src="https://picsum.photos/seed/storyimg/600/400" class="img-fluid rounded-4 shadow-sm" alt="NayePankh team distribution drive">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="fw-bold text-dark">Wings of Change for Underprivileged Children</h2>
+                <div class="bg-warning my-3" style="width: 60px; height: 3px;"></div>
+                <p class="text-muted leading-relaxed">
+                    NayePankh Foundation is a government-registered non-profit organization located in Kanpur, Uttar Pradesh (Govt Registration Number: S-19343/Society/Kanpur). Founded with a single core mission of supporting underprivileged individuals, we seek to resolve regional literacy, menstrual safety, and roadside survival constraints.
+                </p>
+                <p class="text-muted leading-relaxed">
+                    We believe true community transformation occurs when children in the slums receive basic school kits, when mothers are provided sanitary wellness, and when families are saved from harsh cold nights through hot meals and warm clothes distributions.
+                </p>
+                
+                <div class="row g-3 mt-4">
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-light rounded-3 border-start border-warning border-3">
+                            <h5 class="fw-bold text-dark mb-1">Our Vision</h5>
+                            <p class="text-muted small mb-0">Giving proper wings of opportunities to kids so they thrive, not just survive.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-light rounded-3 border-start border-warning border-3">
+                            <h5 class="fw-bold text-dark mb-1">Our Mission</h5>
+                            <p class="text-muted small mb-0">Bridging primary educational, safety, and health voids in Uttar Pradesh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leadership/Founder Profile -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-black text-dark text-uppercase">Our Founder</h2>
+            <div class="mx-auto bg-warning my-2" style="width: 80px; height: 3px;"></div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-5 col-lg-4 text-center">
+                <div class="card border-0 shadow-sm p-4 h-100">
+                    <img src="https://picsum.photos/seed/founder/300/300" class="rounded-circle mx-auto mb-4 object-fit-cover shadow-sm bg-white p-1" alt="Prashast Singh" style="width: 180px; height: 180px;">
+                    <h4 class="fw-bold text-dark mb-1">Prashast Singh</h4>
+                    <span class="text-warning small text-uppercase fw-bold mb-3 d-block">President & Founder</span>
+                    <p class="text-muted small leading-relaxed px-2">
+                        "NayePankh was founded on the fundamental principle that privileged society has a binding duty to support community progress. By teaching street children under shelters, distributing sanitary pads, and coordinating relief drives, we give wings of hope to local souls who need them most."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

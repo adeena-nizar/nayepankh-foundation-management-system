@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}{{ event.title }} - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-5">
+            <!-- Left Side main event features cover -->
+            <div class="col-lg-8">
+                <img src="{{ event.banner_image or 'https://picsum.photos/seed/event' + event.id|string + '/800/450' }}" class="img-fluid rounded-4 shadow-sm w-100 mb-4" alt="{{ event.title }}" style="max-height: 400px; object-fit: cover;">
+                
+                <h1 class="fw-bold text-dark text-capitalize mb-3">{{ event.title }}</h1>
+                <div class="d-flex flex-wrap gap-3 mb-4 text-muted small">
+                    <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-1.5"><i class="bi bi-calendar-check me-1"></i> {{ event.date }}</span>
+                    <span><i class="bi bi-clock-fill text-warning me-1"></i> {{ event.time }}</span>
+                    <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> {{ event.location }}</span>
+                </div>
+
+                <h4 class="fw-bold text-dark border-bottom pb-2">About this Campaign Drive</h4>
+                <p class="text-muted leading-relaxed" style="white-space: pre-line;">
+                    {{ event.description }}
+                </p>
+
+                <div class="p-3 bg-light rounded-3 mt-4 border-start border-warning border-4">
+                    <h6 class="fw-bold text-dark mb-1">Important Volunteer instructions</h6>
+                    <p class="text-muted small mb-0">Volunteers are requested to arrive at the designated location at least 15 minutes before setup. Wear comfortable active clothes and flat shoes. Drinking water will be provided onsite.</p>
+                </div>
+            </div>
+
+            <!-- Right Side sidebar registration box -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm p-4 rounded-4 position-sticky" style="top: 100px;">
+                    <h4 class="fw-bold text-dark mb-3">Participate</h4>
+                    
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom text-muted small">
+                        <span>Available Seats Capacities:</span>
+                        <strong class="text-dark">{{ event.capacity }}</strong>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-3 pb-3 border-bottom text-muted small">
+                        <span>Registered Attendees:</span>
+                        <strong class="text-dark">{{ event.registered_count }}</strong>
+                    </div>
+                    
+                    <!-- Progress bar -->
+                    {% set pct = (event.registered_count / event.capacity * 100)|int %}
+                    <div class="progress mb-4" style="height: 8px;">
+                        <div class="progress-bar bg-warning" role="progressbar" style="width: {{ pct }}%;" aria-valuenow="{{ event.registered_count }}" aria-valuemin="0" aria-valuemax="{{ event.capacity }}"></div>
+                    </div>
+
+                    {% if current_user.is_authenticated %}
+                        {% if is_registered %}
+                            <div class="alert alert-success text-center mb-0 d-flex flex-column align-items-center">
+                                <span class="fs-4"><i class="bi bi-patch-check-fill"></i></span>
+                                <span class="fw-bold mt-1 small">You are Registered!</span>
+                                <span class="text-muted small" style="font-size: 10px;">We look forward to meeting you.</span>
+                            </div>
+                        {% else %}
+                            {% if event.registered_count >= event.capacity %}
+                                <button class="btn btn-secondary w-100 py-2.5 rounded-3 fw-bold shadow-sm" disabled>Full Capacity</button>
+                            {% else %}
+                                <form action="{{ url_for('register_for_event', event_id=event.id) }}" method="POST">
+                                    <button type="submit" class="btn btn-warning w-100 py-2.5 rounded-3 fw-extrabold text-dark shadow-sm">Apply & Register Spot <i class="bi bi-chevron-right ms-1"></i></button>
+                                </form>
+                            {% endif %}
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('login') }}?next={{ request.path }}" class="btn btn-warning w-100 py-2.5 rounded-3 fw-extrabold text-dark mb-2 shadow-sm">Login to Register</a>
+                        <span class="text-muted text-center d-block" style="font-size: 10.5px;">All campaign participants must have a registered user account to secure seat listings.</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

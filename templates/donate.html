@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Now - NayePankh Foundation{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-white shadow-sm border-bottom">
+    <div class="container text-center">
+        <h1 class="fw-black text-dark text-uppercase tracking-tight mb-2">Support our Cause</h1>
+        <div class="mx-auto bg-warning my-2" style="width: 50px; height: 3px;"></div>
+        <p class="text-muted small" style="max-width: 500px; margin: 0 auto;">Your small contribution provides basic educational books, study tables, school bags, and sanitary pads to slum inhabitants in Kanpur.</p>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row g-5 justify-content-center">
+            
+            <!-- Left Side Interactive Checkout -->
+            <div class="col-lg-6 col-md-8">
+                <div class="card border-0 shadow rounded-4 p-4 p-md-5 bg-white">
+                    <h3 class="fw-bold text-dark text-center mb-4">Secure Contribution Form</h3>
+                    
+                    <form action="{{ url_for('donate') }}" method="POST" id="donationForm">
+                        
+                        <!-- Quick Select grid -->
+                        <label class="form-label small fw-bold text-dark d-block text-center mb-3">Choose standard impact Amount (INR)</label>
+                        <div class="row g-2 mb-4">
+                            <div class="col-4">
+                                <button type="button" class="btn btn-outline-warning text-dark border-secondary-subtle w-100 py-2 btn-amt font-sans fw-bold" onclick="selectAmount(500)">₹500</button>
+                            </div>
+                            <div class="col-4">
+                                <button type="button" class="btn btn-outline-warning text-dark border-secondary-subtle w-100 py-2 btn-amt font-sans fw-bold" onclick="selectAmount(2000)">₹2,000</button>
+                            </div>
+                            <div class="col-4">
+                                <button type="button" class="btn btn-outline-warning text-dark border-secondary-subtle w-100 py-2 btn-amt font-sans fw-bold" onclick="selectAmount(5000)">₹5,000</button>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="amount" class="form-label small fw-bold text-dark">Or Enter Custom Amount (INR) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted fw-bold">₹</span>
+                                <input type="number" id="amount" name="amount" class="form-control rounded-end-3 py-2.5 fs-5 fw-bold" placeholder="E.g. 1000" min="10" required>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="donor_name" class="form-label small fw-bold text-dark">Donor Full Name <span class="text-danger">*</span></label>
+                                <input type="text" id="donor_name" name="donor_name" class="form-control rounded-3 py-2" placeholder="E.g. Meera Desai" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label small fw-bold text-dark">Email Address <span class="text-danger">*</span></label>
+                                <input type="email" id="email" name="email" class="form-control rounded-3 py-2" placeholder="E.g. meera@yahoo.com" required>
+                            </div>
+                            <div class="col-12">
+                                <label for="message" class="form-label small fw-bold text-dark">Incorporate a brief message (Optional)</label>
+                                <textarea id="message" name="message" class="form-control rounded-3" rows="3" placeholder="Leave a support word for the children or coordinators..."></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100 py-3 rounded-3 fw-extrabold text-dark fs-5 shadow">Complete Simulated payment <i class="bi bi-shield-fill-check ms-1"></i></button>
+                    </form>
+
+                    <div class="text-center mt-3 text-muted" style="font-size: 11px;">
+                        <i class="bi bi-lock-fill text-warning me-1"></i> 256-bit Secure simulated transaction. No actual fund routing is processed.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side informative box -->
+            <div class="col-lg-5 col-md-8">
+                <div class="card border-0 shadow-sm p-4 rounded-4 bg-white d-flex flex-column gap-4">
+                    <h4 class="fw-bold mb-0 text-dark">How your contribution heals</h4>
+                    
+                    <div class="d-flex gap-3">
+                        <span class="fs-4 text-warning"><i class="bi bi-book-half"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">100% Transparency</h6>
+                            <p class="text-muted small mb-0">Every single rupee raised on nayepankh.com goes directly to sourcing certified hygiene grids and school bags audited quarterly.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <span class="fs-4 text-warning"><i class="bi bi-patch-check"></i></span>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-dark">80G tax benefit receipt</h6>
+                            <p class="text-muted small mb-0">NayePankh Foundation issuances support Section 80G tax-exempt receipts, mailed instantly straight after payments record in Uttar Pradesh registries.</p>
+                        </div>
+                    </div>
+
+                    <hr class="text-muted my-2">
+
+                    <div>
+                        <h6 class="fw-bold text-dark mb-2">Our bank transfer coordinates (direct)</h6>
+                        <ul class="list-unstyled text-muted small" style="line-height: 1.6;">
+                            <li><strong>Account Title:</strong> NayePankh Foundation</li>
+                            <li><strong>Bank Name:</strong> IndusInd Bank Ltd</li>
+                            <li><strong>Account Number:</strong> 250002193430</li>
+                            <li><strong>IFS Code:</strong> INDB0000219</li>
+                            <li><strong>Direct Unified UPI ID:</strong> nayepankh@indus</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function selectAmount(amt) {
+        document.getElementById('amount').value = amt;
+        
+        // Remove active class from all amt buttons
+        const buttons = document.querySelectorAll('.btn-amt');
+        buttons.forEach(b => {
+            b.classList.remove('btn-warning');
+            b.classList.remove('text-dark');
+            b.classList.add('btn-outline-warning');
+        });
+        
+        // Highlight chosen one
+        event.target.classList.remove('btn-outline-warning');
+        event.target.classList.add('btn-warning');
+        event.target.classList.add('text-dark');
+    }
+</script>
+{% endblock %}
